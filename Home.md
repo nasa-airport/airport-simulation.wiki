@@ -11,3 +11,6 @@ The simulator itself has an uncertainty model that is used to inject delays into
 Let's consider a simple scheduling problem with no uncertainty.
 
 ![](https://github.com/heronyang/airport-simulation/raw/master/doc/practicum/figure/example1.png)
+
+Here we are considering only departures. The input is a scenario. It is a tuple (aircraft, gate, release_time). Each aircraft is given a predefined route; for example, aircraft Blue is given the route 0 --> 3 --> 4 --> 5, where 5 is the terminal (runway) node. 
+Notice how conflicts arise: if Green and Blue are both released at their specified release_time then they both occupy node 3 at the same time. In this simple model, that is the definition of conflict: two aircraft occupying the same node at the same time. The scheduler resolves conflict through delaying one of the aircraft. 
