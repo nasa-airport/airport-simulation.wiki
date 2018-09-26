@@ -29,3 +29,5 @@ Here's a slightly more complicated example with arrivals and departures.
 Notice in this case the scenario consists of indicating whether the aircraft is arriving or departing. Also the scenario has the predefined route attached. The route is something that the scheduler could assign as a step in the scheduling process. In this example, node 5 is attached to a departure runway, and node 6 is attached to an arrival runway. Notice that all arriving flights start at the same node, whereas all departing flights finish at the same node (both are runway nodes).
 
 Try to generate a good schedule for this problem. How would you use a first-come-first-served approach to scheduling?
+
+Also start to think about uncertainty. Suppose for example, one of the aircraft is delayed at the gate or arriving on the runway. How does this impact the schedule that was generated, which assumes no delays? Notice that some delays can produce the potential for unexpected conflict. What can be done about this? Of course, since we are modeling agents (pilots) behavior, we can let them solve conflicts that arise unexpectedly. But what can we do on the scheduling side?
