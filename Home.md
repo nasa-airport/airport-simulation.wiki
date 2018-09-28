@@ -31,3 +31,7 @@ Notice in this case the scenario consists of indicating whether the aircraft is 
 Try to generate a good schedule for this problem. How would you use a first-come-first-served approach to scheduling?
 
 Also start to think about uncertainty. Suppose for example, one of the aircraft is delayed at the gate or arriving on the runway. How does this impact the schedule that was generated, which assumes no delays? Notice that some delays can produce the potential for unexpected conflict. What can be done about this? Of course, since we are modeling agents (pilots) behavior, we can let them solve conflicts that arise unexpectedly. But what can we do on the scheduling side?
+
+9/28/2018
+
+I added a zip file (assetsimulator.zip) for the 'asset simulator' . This was code written a few years ago at Ames. It has a similar architecture to the one you are working on, with a scheduler, simulator and visualizing tool. It does not handle uncertainty. But it does have a model for aircraft speed, which may be useful to the simulator group.
