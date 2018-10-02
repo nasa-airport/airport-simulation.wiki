@@ -6,13 +6,13 @@ RoutingExpert calculates the shortest path given two nodes on the airport surfac
 
 ## Previous Design
 
-The previous design treats the problem as a **multiple-source** shortest path problem. Furthermore, it chose to use _Floyd–Warshall_ to calculate the shortest path given two arbitrary nodes on the airport surface. The time complexity is **O(N^3)**, where N is the number of nodes and N = 2*L + S + G + R. L, S, G, R represents the number of links, spot positions, gates and runways respectively. 
+The previous design treats the problem as a **multiple-source** shortest path problem. Furthermore, it chose to use _Floyd–Warshall_ to calculate the shortest path given two arbitrary nodes on the airport surface. The time complexity is **O(N^3)**, where N is the number of nodes and N = 2*L + S + G. L, S, G represents the number of links, spot positions and gates respectively. 
 
 ## Optimization
 
-The previous design puts too much effort on calculating useless routes. The airport surface planning is a special case of shortest path problem. The scheduler always schedules the whole route, i.e. from the current location of the aircraft to the runway (or to the gate for arrival flights). We don't need to know other routes, e.g. how to get from one gate to another.
+The previous design puts too much effort on calculating useless routes. The airport surface planning is a special case of the shortest path problem. The scheduler always schedules the whole route, i.e. from the current location of the aircraft to the runway (or to the gate for arrival flights). We don't need to know other routes, e.g. how to get from one gate to another.
 
-Therefore, we can treat the planning as a **single-source** shortest path problem. _Bellman–Ford algorithm_ is a suitable algorithm that runs in O(N*M) for one source node, where N and M are the number of nodes and links. Given that the airport surface graph is sparse -- there are more nodes than links, we decided to use the *Shortest Path Faster Algorithm* (SPFA), an imprved version of the _Bellman–Ford algorithm_. The average time complexity is O(L) for one source node, where L is the number of links. The worst-case complexity of SPFA is the same as that of Bellman–Ford. Overall, to calculate the routes from any arbitrary node to any runway, the time complexity is **O(L * R)**.
+Therefore, we can treat the planning as a **single-source** shortest path problem. _Bellman–Ford algorithm_ is a suitable algorithm that runs in O(N*M) for one source node, where N and M are the numbers of nodes and links. Given that the airport surface graph is sparse -- there are more nodes than links, we decided to use the *Shortest Path Faster Algorithm* (SPFA), an improved version of the _Bellman–Ford algorithm_. The average time complexity is O(L) for one source node, where L is the number of links. The worst-case complexity of SPFA is the same as that of Bellman–Ford. Overall, to calculate the routes from any arbitrary node to any runway, the time complexity is **O(L * R)**.
 
 The performance of the algorithm is strongly determined by the order in which candidate nodes are used to relax other nodes. Therefore, *Small Label First* (SLF) technique is used here to rearrange the order of elements queue so that nodes closer to the source are processed first. 
 
@@ -20,15 +20,15 @@ The performance of the algorithm is strongly determined by the order in which ca
 
 **Generate Adjacency Map**
 
-Generate an ajdacency map from the node-link model. It stores the shortest link between two nodes.
+Generate an adjacency map from the node-link model. It stores the shortest link between two nodes.
 
 ```python
 adjacency_map[start][end] = Link
 ```
 
-- Link Close Nodes: Same as previous design. Link two nodes with really short distance (using `is_close_to` method).
+- Link Close Nodes: Same as the previous design. Link two nodes with really short distance (using `is_close_to` method).
 
-- Add Existing Nodes: Same as previous design. Add the links to the adjacency map.
+- Add Existing Nodes: Same as the previous design. Add the links to the adjacency map.
 
 **Run SPFA to Find Shortest Routes**
 
@@ -40,11 +40,11 @@ routing_table[runway_node][other_node] = Route
 
 **SLF Optimization**
 
-To enable SLF optimization, the candidates to relax other nodes are stored with a `CandidateNeighbors`. It provides queue-alike APIs including pop(), push(node), has(node), length() and re_order(). Internally, the candidate nodes are stored with a linked list and a hash set. The linked list allows O(1) pop and push operation while the hash set allows O(1) look up operation for has(node).
+To enable SLF optimization, the candidates to relax other nodes are stored with a `CandidateNeighbors`. It provides queue-alike APIs including pop(), push(node), has(node), length() and re_order(). Internally, the candidate nodes are stored with a linked list and a hash set. The linked list allows O(1) pop and push operation while the hash set allows O(1) lookup operation for has(node).
 
 ## Conclusion
 
-The redesigned RoutingExpert significantly imporves its performance, especially for large data set. 
+The redesigned RoutingExpert significantly improves its performance, especially for large data set. 
 
 - For `sfo-terminal-2`, the runtime is reduced from 169.89s to 2.46s.
 - For `sfo-all-terminals`, the runtime is reduced from one hour+ to 36.37s.
