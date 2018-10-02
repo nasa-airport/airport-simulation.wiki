@@ -1,4 +1,4 @@
-> **TL;DR** We changed the alogirthm RoutingExpert uses to find shortest path from _Floyd–Warshall_ to _Shortest Path Faster Algorithm_. It speeds up the running time by 98.5% (`sfo-terminal-2` from 169.89s down to 2.46s).
+> **TL;DR** We changed the algorithm RoutingExpert uses to find the shortest path from _Floyd–Warshall_ to _Shortest Path Faster Algorithm_. It speeds up the running time by 98.5% (`sfo-terminal-2` from 169.89s down to 2.46s).
 
 ## Background
 
@@ -10,7 +10,7 @@ The previous design treats the problem as a **multiple-source** shortest path pr
 
 ## Optimization
 
-The previous design puts too much effort on calculating useless routes. The airport surface planning is a special case of the shortest path problem. The scheduler always schedules the whole route, i.e. from the current location of the aircraft to the runway (or to the gate for arrival flights). We don't need to know other routes, e.g. how to get from one gate to another.
+The previous design puts too much effort calculating useless routes. The airport surface planning is a special case of the shortest path problem. The scheduler always schedules the whole route, i.e. from the current location of the aircraft to the runway (or to the gate for arrival flights). We don't need to know other routes, e.g. how to get from one gate to another.
 
 Therefore, we can treat the planning as a **single-source** shortest path problem. _Bellman–Ford algorithm_ is a suitable algorithm that runs in O(N*M) for one source node, where N and M are the numbers of nodes and links. Given that the airport surface graph is sparse -- there are more nodes than links, we decided to use the *Shortest Path Faster Algorithm* (SPFA), an improved version of the _Bellman–Ford algorithm_. The average time complexity is O(L) for one source node, where L is the number of links. The worst-case complexity of SPFA is the same as that of Bellman–Ford. Overall, to calculate the routes from any arbitrary node to any runway, the time complexity is **O(L * R)**.
 
