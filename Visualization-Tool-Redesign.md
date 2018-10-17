@@ -1,0 +1,1 @@
+> **TL;DR** We introduce a new visualization tool that supports two modes: `streaming mode` and `replay mode`. In `streaming mode`, it shows real-time updates from the simulator and the user can insert uncertainty at any time. In the `replay mode`, it shows 24-hour simulation output as before.
