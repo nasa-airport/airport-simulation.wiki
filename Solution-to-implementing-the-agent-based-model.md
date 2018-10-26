@@ -23,6 +23,10 @@ To implement the agent based model, there are several parts need to be changed i
 
 **scheduler**: The intersection is another important case in the car-following model, and we decide to make our scheduler smart enough to avoid potential crash at intersections. Currently the scheduler find out the conflicts based on nodes in the itineraries, but things has been changed with agent-based model. A tricky corner case is showed below. Any ideas? 
 
+**Bob's Comments**: This all sounds good. The first general comment is that if the simulator is deterministic, then the order in which aircraft move is determined by the scheduler. The only time the agent might change the order of aircraft movement is if there is uncertainty on the simulation side (i.e. in the world). The agent of course determines velocity and acceleration, but again if there is no uncertainty then there is a fixed speed for each movement. (Of course, for the scheduler to predict accurately how a deterministic world will change over time it must know what these fixed speeds for each movement are.)
 
+Let's look at the intersection model. Again, if there is a deterministic world, then the scheduler can always predict how the world will change. The scheduler should be able to say "Aircraft 1 should wait 5 minutes until after aircraft 2 crosses the intersection" and this should be what happens. 
+
+ 
 ## Reference:
 [1] [Incorporating human-factors in car-following models: A review of recent developments and research needs](https://www.sciencedirect.com/science/article/pii/S0968090X14002551)
