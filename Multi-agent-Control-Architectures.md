@@ -6,6 +6,7 @@ loop forever:
 * Sense
 * Decide
 * Act
+
 The agent senses its environment, and based on what it sees and also its model of the world, it makes a decision as to what to do next, and then does it. 
 
 **Approaches for multi-agent coordination**
