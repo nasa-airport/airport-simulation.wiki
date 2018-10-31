@@ -1,6 +1,6 @@
 **What is an agent?**
 
-An agent is something that continuously executes a loop:
+Most people define an agent as something that continuously executes a loop:
 
 loop forever:
 * Sense
