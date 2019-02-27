@@ -26,3 +26,6 @@ Possible solution: store the itinerary of future aircrafts in the scheduler, and
 Possible solution: Zi exports the routing table (get the shortest path between nodes) in the RoutingExpert into json by this week for Jiaoyang to test the new scheduler.
 
 5) The simulator provides the position of aircraft as a precise point in the link, which is usually different from the nodes in the node-link model.
+
+### Acknowledgements
+Thanks for Zhongyi's help and suggestions.
