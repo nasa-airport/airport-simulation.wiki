@@ -1,9 +1,9 @@
 ## 1. Info of Jiaoyang's scheduler
 ### 1.1 Input
-The input includes current positions of all aircraft, as well as the scenarios. (Format details?)
+The input includes the last node and time that each aircraft just passed by, as well as the scenarios. 
 
 ### 1.2 Output
-The output is a priority list of aircrafts and their itineraries. (Format details?) 
+The output is a priority list of aircrafts and their itineraries (only contains nodes in model).
 
 ### 1.3 Assumptions
 1) All of the scenarios within the next scheduling period is known by the scheduler.
